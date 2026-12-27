@@ -36,6 +36,12 @@ jobs:
       - name: Validate extension entrypoint
         run: node --check extension.js
 
+      - name: Validate packaging exclusions and matcher compatibility
+        run: npm test
+
+      - name: Audit extension tooling
+        run: npm audit --audit-level=low
+
       - name: Package VSIX
         run: npm run package
 

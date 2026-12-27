@@ -28,7 +28,7 @@ jobs:
 
       - name: Install test dependencies
         working-directory: CORE/event-sourced-ledger
-        run: python -m pip install --disable-pip-version-check -r requirements-test.txt
+        run: python -m pip install --upgrade "pip>=26.2" --disable-pip-version-check -r requirements-test.txt
 
       - name: Run ledger tests
         working-directory: CORE/event-sourced-ledger

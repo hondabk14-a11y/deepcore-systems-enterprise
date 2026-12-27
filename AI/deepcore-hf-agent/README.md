@@ -55,12 +55,18 @@ when billing and encrypted job-secret provisioning are in place.
 Install requirements and run Python's unittest tests/test_agent.py. The tests
 simulate MCP behavior and do NOT verify live CMC access or production readiness.
 
+- python -m pip install --upgrade "pip>=26.2"
 - python -m unittest discover -s tests -v
 - python agent.py --health (shows secret presence but never values)
 - python agent.py (live CMC preview, only after secrets)
 - python agent.py --summarize (optional model analysis)
 
 ## Operations and trust
+
+The expanded optional-UI audit currently flags Pillow 13.0.0 under
+CVE-2026-137940 with no patched version reported. See
+`docs/DEEPCORE-TOOLCHAIN-REPORT.md` in the repository for the audit scope and
+remaining production boundary; the finding has not been suppressed.
 
 Do not merge or deploy without CI results, secret setup and a human review.
 The MCP server is fixed to https://mcp.coinmarketcap.com/skill-hub/stream.
