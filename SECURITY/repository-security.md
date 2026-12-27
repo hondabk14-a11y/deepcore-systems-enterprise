@@ -43,6 +43,19 @@ Future workflows should:
 
 No CI workflow is considered production security evidence until it has been executed and its results reviewed.
 
+## CodeQL ownership
+
+GitHub's repository-level CodeQL **default setup** owns code scanning. The
+`DeepCore Security Gate` workflow runs ledger tests, syntax checks, and the
+key/credential preflight independently; it does not submit another CodeQL analysis.
+GitHub rejects advanced-workflow CodeQL uploads while default setup is enabled.
+A green Security Gate alone is not evidence of successful code scanning. Review
+GitHub's CodeQL results separately before making security or release claims.
+
+Keep default setup enabled. A future migration to an advanced CodeQL workflow
+must coordinate the repository setting and workflow change so only one setup
+owns scanning; do not suppress upload failures or mark them successful.
+
 ## Verification and release gates
 
 DeepCore status terminology is explicit:

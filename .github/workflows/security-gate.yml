@@ -9,12 +9,14 @@ on:
 
 permissions:
   contents: read
-  security-events: write
 
 concurrency:
   group: security-gate-${{ github.ref }}
   cancel-in-progress: true
 
+# CodeQL is managed by GitHub default setup in repository settings.
+# Do not add init/analyze here while default setup is enabled: GitHub rejects
+# advanced-configuration SARIF uploads when default setup owns analysis.
 jobs:
   security:
     name: Security Gate
@@ -34,11 +36,6 @@ jobs:
       - name: Install test dependencies
         run: python -m pip install -r CORE/event-sourced-ledger/requirements-test.txt
 
-      - name: CodeQL initialization
-        uses: github/codeql-action/init@v3
-        with:
-          languages: python
-
       - name: Syntax compile check
         run: |
           python -m py_compile CORE/event-sourced-ledger/ledger.py
@@ -49,6 +46,3 @@ jobs:
 
       - name: Repository key and credential boundary preflight
         run: python PRODUCTION-READINESS-GATES/key-custody-check.py
-
-      - name: CodeQL analysis
-        uses: github/codeql-action/analyze@v3
