@@ -5,6 +5,12 @@ on:
   push:
     paths:
       - 'AI/deepcore-ai-bridge/vscode-extension/**'
+      - '.github/workflows/extension-package.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'AI/deepcore-ai-bridge/vscode-extension/**'
+      - '.github/workflows/extension-package.yml'
 
 permissions:
   contents: read
@@ -35,6 +41,12 @@ jobs:
 
       - name: Validate extension entrypoint
         run: node --check extension.js
+
+      - name: Validate packaging exclusions and matcher compatibility
+        run: npm test
+
+      - name: Audit extension tooling
+        run: npm audit --audit-level=low
 
       - name: Package VSIX
         run: npm run package

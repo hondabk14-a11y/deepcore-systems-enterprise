@@ -1,0 +1,10 @@
+{
+  "entries": [
+    "extension.vsixmanifest",
+    "[Content_Types].xml",
+    "extension/readme.md",
+    "extension/extension.js",
+    "extension/package.json"
+  ],
+  "sha256": "e7c0c6bd9add9bbbd41d2063f53d5ea825bc7db94ffb16b9dd8b8215d585c133"
+}
