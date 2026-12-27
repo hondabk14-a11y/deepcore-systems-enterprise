@@ -46,6 +46,29 @@ DeepCore Systems Enterprise
 - **AI:** OpenAI Responses/Agents integration, Launch Desk, explicit tool authorization, auditability, evaluation, and rollback controls.
 - **QSI:** selective quantum augmentation for optimization, probabilistic inference, high-dimensional search, and cryptographic/lattice research scenarios. This is an architectural research layer, not a claim of deployed quantum hardware.
 
+## BKILLINGS integration and release candidate
+
+BKILLINGS is the operational assurance and Bitcoin observation integration within the DeepCore Systems Enterprise repository. The deterministic core remains authoritative; BKILLINGS reference components do not sign financial transactions, change ledger state, or grant production authorization.
+
+| Component | Reference implementation |
+| --- | --- |
+| Evidence dependency graph and bounded classical QSI | [DAG](CORE/execution_dag.py), [QSI](CORE/qsi_reference.py) |
+| Evidence receipts and persistence | [Receipt integration](CORE/integrated_evidence.py), [Verification](CORE/receipt_verification.py), [Storage](CORE/evidence_store.py), [Inventory](CORE/evidence_inventory.py) |
+| Checkpoint and registry | [Checkpoint verifier](CORE/evidence_checkpoint.py), [Registry](CORE/checkpoint_registry.py), [Snapshot verifier](CORE/registry_snapshot.py) |
+| External operational assertions | [Attestation verifier](CORE/operational_attestations.py) |
+| Local Bitcoin Core observations | [Termux witness](BITCOIN/witness/README.md) |
+
+Run the reference runtime and the full test suite from the repository root after installing the declared dependencies:
+
+```bash
+python -m CORE.deepcore_runtime
+python -m pytest -q
+```
+
+For an isolated nonfinancial pilot, follow the [controlled pilot acceptance plan](docs/BKILLINGS-CONTROLLED-PILOT-ACCEPTANCE.md), [operational assurance handoff](docs/BKILLINGS-OPERATIONAL-ASSURANCE-V1.md), and [operational attestation specification](docs/BKILLINGS-OPERATIONAL-ATTESTATIONS-V1.md). External public-key pins and latest commitments must come from independently authenticated sources. A matching signed assertion is not proof of production key custody, live infrastructure or independent review.
+
+The [production gate](PRODUCTION-GATE.md) is a minimum automated barrier. Deployment-specific validation, separate security evidence, approved custody, recovery/rollback, observability and independent release approval remain mandatory. The reference integration is **NOT_CERTIFIED**.
+
 ## Implementation status
 
 This repository is a structured architectural baseline. Some components correspond to previously developed runtime or simulation artifacts; others are design specifications awaiting verified implementation. Each component README states its current scope where applicable.
