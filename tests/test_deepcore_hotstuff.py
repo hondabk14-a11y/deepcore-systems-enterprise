@@ -132,8 +132,11 @@ def test_revoked_validator_rejected():
 
 
 def test_transition_is_deterministic():
-    m1, _, _, block1, votes1, _ = setup()
-    m2, _, _, block2, votes2, _ = setup()
+    m1, registry, _, block1, votes1, _ = setup()
+    # Replay identical signed inputs against a separate machine. A new setup
+    # would generate different identities and therefore different event roots.
+    m2 = HotStuffStateMachine(VALIDATORS, registry)
+    block2, votes2 = block1, list(votes1)
     assert m1.propose("validator_A", block1, 0) == m2.propose("validator_A", block2, 0)
     assert m1.state.phase == m2.state.phase == Phase.PREPARE
     qc1 = m1.prepare(block1, 0, votes1)

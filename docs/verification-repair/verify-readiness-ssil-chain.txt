@@ -1,0 +1,2 @@
+READINESS SSIL CHAIN PASS sha256=30992c69a5fd6b5c0671234fa73cccba115216c3dd9571fd38d8d424387f84fb
+Audit evidence is verified; production certification remains NOT_CERTIFIED.

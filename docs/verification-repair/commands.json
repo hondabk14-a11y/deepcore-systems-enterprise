@@ -1,0 +1,136 @@
+[
+  {
+    "check": "ledger",
+    "command": [
+      "/workspace/deepcore-systems-enterprise/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "CORE/event-sourced-ledger",
+      "-p",
+      "test_*.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "check": "ssil",
+    "command": [
+      "/workspace/deepcore-systems-enterprise/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "SECURITY/SSIL",
+      "-p",
+      "test_ssil*.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "check": "readiness-tests",
+    "command": [
+      "/workspace/deepcore-systems-enterprise/.venv/bin/python",
+      "-m",
+      "unittest",
+      "PRODUCTION-READINESS-GATES/test-readiness-evidence-event.py",
+      "PRODUCTION-READINESS-GATES/test-record-readiness-evidence.py",
+      "PRODUCTION-READINESS-GATES/test-write-readiness-ssil-audit-record.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "check": "runtime",
+    "command": [
+      "/workspace/deepcore-systems-enterprise/.venv/bin/python",
+      "-m",
+      "CORE.deepcore_runtime"
+    ],
+    "exit_code": 0
+  },
+  {
+    "check": "node-tests",
+    "command": [
+      "node",
+      "--test",
+      "AI/deepcore-ai-bridge/test-local-inference-health-check.mjs"
+    ],
+    "exit_code": 0
+  },
+  {
+    "check": "infrastructure-health-check",
+    "command": [
+      "/workspace/deepcore-systems-enterprise/.venv/bin/python",
+      "PRODUCTION-READINESS-GATES/infrastructure-health-check.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "check": "key-custody-check",
+    "command": [
+      "/workspace/deepcore-systems-enterprise/.venv/bin/python",
+      "PRODUCTION-READINESS-GATES/key-custody-check.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "check": "backup-restore-check",
+    "command": [
+      "/workspace/deepcore-systems-enterprise/.venv/bin/python",
+      "PRODUCTION-READINESS-GATES/backup-restore-check.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "check": "rollback-check",
+    "command": [
+      "/workspace/deepcore-systems-enterprise/.venv/bin/python",
+      "PRODUCTION-READINESS-GATES/rollback-check.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "check": "observability-check",
+    "command": [
+      "/workspace/deepcore-systems-enterprise/.venv/bin/python",
+      "PRODUCTION-READINESS-GATES/observability-check.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "check": "gate-summary",
+    "command": [
+      "/workspace/deepcore-systems-enterprise/.venv/bin/python",
+      "PRODUCTION-READINESS-GATES/gate-summary.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "check": "verify-evidence-manifest",
+    "command": [
+      "/workspace/deepcore-systems-enterprise/.venv/bin/python",
+      "PRODUCTION-READINESS-GATES/verify-evidence-manifest.py",
+      "/workspace/deepcore-evidence/local-readiness-manifest.json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "check": "verify-readiness-ssil-chain",
+    "command": [
+      "/workspace/deepcore-systems-enterprise/.venv/bin/python",
+      "PRODUCTION-READINESS-GATES/verify-readiness-ssil-chain.py",
+      "/workspace/deepcore-evidence/local-readiness-manifest.json"
+    ],
+    "exit_code": 0
+  },
+  {
+    "check": "write-readiness-ssil-audit-record",
+    "command": [
+      "/workspace/deepcore-systems-enterprise/.venv/bin/python",
+      "PRODUCTION-READINESS-GATES/write-readiness-ssil-audit-record.py",
+      "/workspace/deepcore-evidence/local-readiness-manifest.json",
+      "/workspace/deepcore-evidence/local-ssil-audit-record.json"
+    ],
+    "exit_code": 0
+  }
+]

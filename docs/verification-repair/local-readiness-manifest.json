@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "evidence_type": "readiness-preflight",
+  "repository": "hondabk14-a11y/deepcore-systems-enterprise",
+  "commit_sha": "b1c72c25b8c74edf74734f1f919e9e1b73fb92e7",
+  "ref": "feat/deepcore-execution-verification",
+  "event": "local-synthetic-verification",
+  "workflow_run_id": 1,
+  "workflow_run_attempt": 1,
+  "controls": {
+    "infrastructure": "local-preflight-executed",
+    "key_custody": "local-preflight-executed",
+    "backup_restore": "local-preflight-executed",
+    "rollback": "local-preflight-executed",
+    "observability": "local-preflight-executed"
+  },
+  "certification": "NOT_CERTIFIED",
+  "external_evidence_required": true
+}

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import sys
 from pathlib import Path
 
 import pytest
@@ -15,6 +16,7 @@ def _load(name: str, filename: str):
     spec = importlib.util.spec_from_file_location(name, ROOT / filename)
     module = importlib.util.module_from_spec(spec)
     assert spec.loader is not None
+    sys.modules[spec.name] = module
     spec.loader.exec_module(module)
     return module
 
@@ -38,20 +40,15 @@ def _event(provider: str, price: str):
         currency="usd",
         retrieved_at="2026-09-14T00:00:00+00:00",
     )
-    # Keep the canonical event boundary while allowing the test to model an
-    # independent provider observation without granting it any authority.
-    if provider != "coingecko":
-        observation = observation.__class__(
-            provider=provider,
-            coingecko_id=observation.coingecko_id,
-            symbol=observation.symbol,
-            name=observation.name,
-            price=observation.price,
-            currency=observation.currency,
-            retrieved_at=observation.retrieved_at,
-            provenance_hash=observation.provenance_hash,
-        )
-    return build_market_price_event(observation)
+    event = build_market_price_event(observation)
+    if provider == "coingecko":
+        return event
+    # A synthetic second provider enters through the generic event contract,
+    # never by relabeling input to the CoinGecko-only adapter.
+    payload = {**event.canonical_dict(), "provider": provider}
+    return event_module.MarketPriceEvent(
+        **payload, event_hash=observation_module.canonical_hash(payload)
+    )
 
 
 def test_matching_independent_observations_are_verified() -> None:
@@ -90,7 +87,7 @@ def test_mismatched_currency_is_rejected() -> None:
 
 def test_invalid_price_is_rejected() -> None:
     first = _event("coingecko", "100000")
-    second = second = first.__class__(**{**first.__dict__, "provider": "arkham", "price": "NaN"})
+    second = first.__class__(**{**first.__dict__, "provider": "arkham", "price": "NaN"})
     with pytest.raises(ValueError, match="finite non-negative decimal"):
         verify_market_prices(first, second)
 
@@ -102,3 +99,14 @@ def test_result_hash_is_deterministic_and_source_hashes_are_preserved() -> None:
     b = verify_market_prices(first, second)
     assert a.result_hash == b.result_hash
     assert a.source_event_hashes == (first.event_hash, second.event_hash)
+
+
+def test_coingecko_adapter_rejects_relabelled_observation():
+    from dataclasses import replace
+
+    observation = build_observation(
+        coingecko_id="bitcoin", symbol="btc", name="Bitcoin", price="100000",
+        currency="usd", retrieved_at="2026-09-14T00:00:00+00:00",
+    )
+    with pytest.raises(ValueError, match="CoinGecko observation"):
+        build_market_price_event(replace(observation, provider="arkham"))

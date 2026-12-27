@@ -1,0 +1,2 @@
+READINESS SSIL AUDIT PASS sha256=a923696f3e1b2633dffb31de3448b400ffd8a5e62d35a8532d16e864df2b44d2
+Audit evidence is repository-side verification; production certification remains NOT_CERTIFIED.

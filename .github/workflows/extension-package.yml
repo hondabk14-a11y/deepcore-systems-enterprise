@@ -28,10 +28,10 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Install extension tooling
-        run: npm install
+        run: npm ci
 
       - name: Validate extension entrypoint
         run: node --check extension.js

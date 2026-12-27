@@ -73,13 +73,21 @@ def test_unknown_vote_rejected(ledger_and_secrets):
 
 
 def test_weighted_quorum(ledger_and_secrets):
-    ledger, _ = ledger_and_secrets
+    ledger, secrets = ledger_and_secrets
     weighted = DeepCoreLedger(
         ["validator_A", "validator_B", "validator_C", "validator_D"],
         weights={"validator_A": 4, "validator_B": 1, "validator_C": 1, "validator_D": 1},
     )
-    assert weighted.weighted_quorum_met(["validator_A", "validator_B"]) is False
+    # This helper checks weight only; prepare_block separately requires 2f+1
+    # distinct voters. Five of seven weight exceeds two thirds.
+    assert weighted.weighted_quorum_met(["validator_A"]) is False
+    assert weighted.weighted_quorum_met(["validator_A", "validator_B"]) is True
+    assert weighted.weighted_quorum_met(["validator_A", "validator_A"]) is False
+    assert weighted.weighted_quorum_met(["intruder"]) is False
     assert weighted.weighted_quorum_met(["validator_A", "validator_B", "validator_C"]) is True
+    weighted.append(signed_tx(secrets), secrets)
+    with pytest.raises(ValueError, match="BFT quorum not met"):
+        weighted.prepare_block(["validator_A", "validator_B"])
 
 
 def test_merkle_root_changes_when_leaf_changes():

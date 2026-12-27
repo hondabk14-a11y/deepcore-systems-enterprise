@@ -1,3 +1,7 @@
+from dataclasses import replace
+
+import pytest
+
 from CORE.deepcore_consensus import SignedQuorumCertificate
 from CORE.deepcore_crypto import Ed25519Identity
 from CORE.deepcore_key_registry import ValidatorKeyRegistry
@@ -109,8 +113,25 @@ def test_weighted_quorum_enforced():
     assert consensus.verify_certificate(proposal, certificate, registry)
 
 
-def test_wrong_proposal_certificate_rejected():
+@pytest.mark.parametrize("change", [
+    {"height": 2},
+    {"previous_hash": "11" * 32},
+    {"state_root": "11" * 32},
+    {"event_root": "11" * 32},
+    {"validator_votes": ("validator_A", "validator_B", "validator_D")},
+    {"authorization_commitment": "11" * 32},
+])
+def test_wrong_proposal_certificate_rejected(change):
     identities, registry, _, proposal, consensus = setup_consensus()
     certificate = make_certificate(identities, registry, proposal, consensus)
-    altered = type(proposal)(proposal.height, proposal.previous_hash, proposal.state_root, proposal.event_root, proposal.validator_votes, proposal.events, "11" * 32, None)
-    assert consensus.verify_certificate(altered, certificate, registry) is False
+    assert consensus.verify_certificate(replace(proposal, **change), certificate, registry) is False
+
+
+def test_committed_hash_is_verified_separately_from_proposal_certificate():
+    identities, registry, ledger, proposal, consensus = setup_consensus()
+    certificate = make_certificate(identities, registry, proposal, consensus)
+    block = ledger.commit(VALIDATORS[:3], certificate)
+    altered = replace(block, block_hash="11" * 32)
+    # Final hashes include the QC and cannot be part of its signed proposal.
+    assert consensus.verify_certificate(altered, certificate, registry)
+    assert not ledger.verify_block(altered, proposal.previous_hash)

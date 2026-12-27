@@ -11,7 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "CORE" / "event-sourced-ledger"))
 
-from ledger import EventSourcedLedger  # noqa: E402
+from ledger import EventSourcedLedger, LedgerIntegrityError  # noqa: E402
 
 
 def canonical_json(value: dict) -> str:
@@ -51,10 +51,11 @@ def record(manifest_path: Path, ledger_path: Path) -> dict:
         "external_evidence_required": True,
     }
     ledger = EventSourcedLedger(ledger_path)
-    ledger.append(event)
-    ledger.verify()
-    ledger.replay()
-    return event
+    if not ledger.verify():
+        raise LedgerIntegrityError("cannot record evidence in an invalid ledger")
+    committed = ledger.append(event)
+    ledger.replay()  # Reject any invalid post-append history before reporting success.
+    return committed
 
 
 def main() -> int:
