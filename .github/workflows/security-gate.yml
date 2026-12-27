@@ -34,7 +34,7 @@ jobs:
           cache-dependency-path: CORE/event-sourced-ledger/requirements-test.txt
 
       - name: Install test dependencies
-        run: python -m pip install -r CORE/event-sourced-ledger/requirements-test.txt
+        run: python -m pip install --upgrade "pip>=26.2" -r CORE/event-sourced-ledger/requirements-test.txt
 
       - name: Syntax compile check
         run: |

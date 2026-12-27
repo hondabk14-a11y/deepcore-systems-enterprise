@@ -8,3 +8,10 @@ node_modules
 
 .vscode/**
 package-lock.json
+
+# Sensitive paths must stay excluded at every nesting level.
+**/.env
+**/.env.*
+**/*.{pem,key,p12,pfx,jks}
+**/{secrets,credentials,wallets}/**
+test-*.mjs
