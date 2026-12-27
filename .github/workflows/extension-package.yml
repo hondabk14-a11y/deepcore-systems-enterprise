@@ -2,6 +2,10 @@ name: DeepCore VS Code Extension Package
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'AI/deepcore-ai-bridge/vscode-extension/**'
+      - '.github/workflows/extension-package.yml'
   push:
     paths:
       - 'AI/deepcore-ai-bridge/vscode-extension/**'
@@ -32,6 +36,9 @@ jobs:
 
       - name: Install extension tooling
         run: npm ci
+
+      - name: Audit extension tooling
+        run: npm audit --audit-level=low
 
       - name: Validate extension entrypoint
         run: node --check extension.js

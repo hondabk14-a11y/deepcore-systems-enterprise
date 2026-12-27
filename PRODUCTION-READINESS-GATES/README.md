@@ -6,17 +6,14 @@ This directory defines the evidence gates required before DeepCore Systems Enter
 
 A gate is **GREEN** only when its required evidence has actually been produced and independently checked. Creating a script or checklist does not make the gate pass.
 
-| Gate | Required evidence | Current state |
-|---|---|---|
-| CI | Successful GitHub Actions Production Gate | RED / evidence pending |
-| Security | Successful Security Gate and CodeQL result | RED / evidence pending |
-| Packaging | Successful VSIX build and artifact | RED / evidence pending |
-| Workflow hygiene | Stale `BuildFailed` registration disabled/removed | RED / admin action pending |
-| Infrastructure | Health and dependency validation | RED / execution pending |
-| Key custody | Key isolation and signing controls verified | RED / execution pending |
-| Backup/restore | Successful restore and integrity/replay verification | RED / execution pending |
-| Rollback | Successful rollback with integrity verification | RED / execution pending |
-| Observability | Metrics, logs, alerts, and audit evidence | RED / execution pending |
+See [current evidence](CURRENT-STATUS.md) for exact commit and workflow links.
+
+| Gate | Current evidence state |
+| --- | --- |
+| CI / repository security / packaging / readiness preflight | Hosted runs passed for the recorded commit; independent review pending |
+| Default CodeQL analysis | Setup enabled; successful analysis not independently established here |
+| Workflow hygiene | Old BuildFailed registration is deleted |
+| Production infrastructure / key custody / backup / rollback / observability | Target environment and executable evidence still required |
 
 ## Release rule
 

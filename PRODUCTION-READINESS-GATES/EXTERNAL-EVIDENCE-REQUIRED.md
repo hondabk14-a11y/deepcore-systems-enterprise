@@ -6,8 +6,8 @@ Repository-side controls are implemented, but production certification requires 
 
 ## Required evidence
 
-1. GitHub Actions: successful execution of canonical CI, security, packaging, and readiness-preflight workflows.
-2. Workflow hygiene: stale registered workflow `BuildFailed` (workflow ID `350815380`) disabled or removed by an account with Actions administration permission.
+1. GitHub Actions: canonical repository workflows passed for the commit recorded in [current evidence](CURRENT-STATUS.md); review evidence and default CodeQL results separately.
+2. Workflow hygiene: resolved for `BuildFailed` (workflow ID `350815380`); GitHub reports it deleted.
 3. Infrastructure: production environment health checks executed against the intended deployment.
 4. Key custody: production HSM/KMS custody and key-boundary evidence.
 5. Backup/restore: authorized production restore drill with integrity verification.
