@@ -5,6 +5,12 @@ on:
   push:
     paths:
       - 'AI/deepcore-ai-bridge/vscode-extension/**'
+      - '.github/workflows/extension-package.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'AI/deepcore-ai-bridge/vscode-extension/**'
+      - '.github/workflows/extension-package.yml'
 
 permissions:
   contents: read
