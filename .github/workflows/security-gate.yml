@@ -47,14 +47,8 @@ jobs:
       - name: Run ledger tests
         run: python -m unittest discover -s CORE/event-sourced-ledger -p 'test_*.py' -v
 
-      - name: Tracked secret-path check
-        shell: bash
-        run: |
-          set -euo pipefail
-          if git ls-files | grep -E '(^|/)(\.env($|\.)|.*\.(pem|key|p12|pfx|jks)$|(^|/)(secrets|credentials|wallets)/)'; then
-            echo 'Potential secret-bearing tracked path detected.' >&2
-            exit 1
-          fi
+      - name: Repository key and credential boundary preflight
+        run: python PRODUCTION-READINESS-GATES/key-custody-check.py
 
       - name: CodeQL analysis
         uses: github/codeql-action/analyze@v3

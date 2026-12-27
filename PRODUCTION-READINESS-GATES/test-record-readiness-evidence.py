@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "CORE" / "event-sourced-ledger"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from ledger import EventSourcedLedger  # noqa: E402
+from ledger import EventSourcedLedger, LedgerIntegrityError  # noqa: E402
 import importlib.util
 _spec = importlib.util.spec_from_file_location("record_readiness_evidence", Path(__file__).with_name("record-readiness-evidence.py"))
 _module = importlib.util.module_from_spec(_spec)
@@ -59,6 +59,17 @@ class ReadinessEvidenceLedgerTests(unittest.TestCase):
 
             self.assertEqual(len(replayed), 1)
             self.assertEqual(replayed[0], event)
+            self.assertIn("hash", event)
+            self.assertIn("previous_hash", event)
+
+            # An existing invalid history must not be extended or reported as
+            # successfully recorded evidence.
+            raw = ledger_path.read_bytes().replace(b'"certification":"NOT_CERTIFIED"',
+                                                   b'"certification":"INVALID"')
+            ledger_path.write_bytes(raw)
+            with self.assertRaises(LedgerIntegrityError):
+                record(manifest_path, ledger_path)
+            self.assertEqual(ledger_path.read_bytes(), raw)
             self.assertEqual(replayed[0]["event_type"], "READINESS_EVIDENCE")
             self.assertEqual(replayed[0]["commit_sha"], "a" * 40)
             self.assertEqual(replayed[0]["certification"], "NOT_CERTIFIED")

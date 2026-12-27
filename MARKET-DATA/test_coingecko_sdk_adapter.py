@@ -51,7 +51,7 @@ def test_build_client_requires_demo_credential(monkeypatch):
 
 
 def test_build_client_uses_demo_environment(monkeypatch):
-    monkeypatch.setenv(MODULE.DEMO_API_KEY_ENV, "test-only-not-a-real-key")
+    monkeypatch.setenv(MODULE.DEMO_API_KEY_ENV, "test-only")
 
     class FakeCoingecko:
         def __init__(self, **kwargs):
@@ -61,7 +61,7 @@ def test_build_client_uses_demo_environment(monkeypatch):
     client = MODULE.build_client()
 
     assert client.kwargs == {
-        "demo_api_key": "test-only-not-a-real-key",
+        "demo_api_key": "test-only",
         "environment": "demo",
         "max_retries": 2,
     }

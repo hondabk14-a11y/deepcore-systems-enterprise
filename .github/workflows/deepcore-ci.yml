@@ -32,31 +32,23 @@ jobs:
       - name: Execute reference runtime
         run: python -m CORE.deepcore_runtime
 
-      - name: Run DeepCore and UST verification suite
-        run: >-
-          python -m pytest -q
-          tests/test_deepcore_runtime.py
-          tests/test_deepcore_crypto.py
-          tests/test_deepcore_consensus.py
-          tests/test_deepcore_hotstuff.py
-          tests/test_deepcore_transport.py
-          tests/test_deepcore_persistence.py
-          tests/test_deepcore_fault_injection.py
-          tests/test_deepcore_ssil_systemic_integrity.py
-          tests/test_ust_settlement.py
-          tests/test_ust_ssil_gate.py
-          tests/test_ust_controller.py
+      - name: Run complete Python reference verification suite
+        run: python -m pytest -q
 
-      - name: Run CoinGecko observation and SDK adapter verification
+      - name: Run readiness evidence regression tests
         run: >-
-          python -m pytest -q
-          MARKET-DATA/test_coingecko_sdk_adapter.py
+          python -m unittest
+          PRODUCTION-READINESS-GATES/test-readiness-evidence-event.py
+          PRODUCTION-READINESS-GATES/test-record-readiness-evidence.py
+          PRODUCTION-READINESS-GATES/test-write-readiness-ssil-audit-record.py
 
-      - name: Run market verification, risk, policy, and authorization verification
-        run: >-
-          python -m pytest -q
-          MARKET-DATA/test_market_verification.py
-          MARKET-DATA/test_market_risk.py
-          MARKET-DATA/test_market_policy.py
-          MARKET-DATA/test_market_authorization.py
-          MARKET-DATA/test_authorization_validator.py
+      - name: Repository key and credential boundary preflight
+        run: python PRODUCTION-READINESS-GATES/key-custody-check.py
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Run local inference health contract tests
+        run: node --test AI/deepcore-ai-bridge/test-local-inference-health-check.mjs

@@ -1,0 +1,37 @@
+[
+  {
+    "file": "MARKET-DATA/test_authorization_validator.py",
+    "exit_code": 0,
+    "summary": "6 passed in 0.04s"
+  },
+  {
+    "file": "MARKET-DATA/test_coingecko_sdk_adapter.py",
+    "exit_code": 0,
+    "summary": "3 passed in 0.24s"
+  },
+  {
+    "file": "MARKET-DATA/test_ledger_admission.py",
+    "exit_code": 0,
+    "summary": "10 passed in 0.02s"
+  },
+  {
+    "file": "MARKET-DATA/test_market_authorization.py",
+    "exit_code": 0,
+    "summary": "4 passed in 0.02s"
+  },
+  {
+    "file": "MARKET-DATA/test_market_policy.py",
+    "exit_code": 0,
+    "summary": "5 passed in 0.02s"
+  },
+  {
+    "file": "MARKET-DATA/test_market_risk.py",
+    "exit_code": 0,
+    "summary": "5 passed in 0.02s"
+  },
+  {
+    "file": "MARKET-DATA/test_market_verification.py",
+    "exit_code": 0,
+    "summary": "8 passed in 0.02s"
+  }
+]

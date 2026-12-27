@@ -1,0 +1,5 @@
+KEY_CUSTODY_PREFLIGHT=PASS
+SCOPE=repository custody-boundary preflight
+PRIVATE_KEYS=not loaded, generated, printed, or stored by this checker
+RESULT=no forbidden tracked key/credential paths or obvious embedded secret patterns detected
+NOTE=HSM/KMS custody, access policy, signing ceremony, rotation, recovery, and production authorization require environment-specific evidence

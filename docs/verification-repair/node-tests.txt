@@ -1,0 +1,12 @@
+✔ accepts expected model advertisement (6.047448ms)
+✔ rejects missing expected model (0.553283ms)
+✔ accepts a valid chat completion (0.324829ms)
+✔ rejects malformed chat completion (0.244929ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 197.654387

@@ -1,5 +1,7 @@
 # DeepCore execution and verification — 2026-11-04
 
+Historical baseline: see [the follow-up repair report](DEEPCORE-REPAIR-REPORT.md) for the latest executed results and remaining blocks.
+
 **Deployment readiness: NOT READY / NOT CERTIFIED.** No merge, deployment, production transaction, or external signing was performed.
 
 Repository: `hondabk14-a11y/deepcore-systems-enterprise`; baseline `e48c05b2092f2b4110ab9e9f908608b872d0294e`; branch `feat/deepcore-execution-verification`.

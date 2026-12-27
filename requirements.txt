@@ -1,3 +1,4 @@
 coingecko_sdk>=3,<4
-cryptography>=45,<47
-pytest>=8,<9
+cryptography>=51.0.1,<52
+pytest>=9.0.3,<10
+jsonschema>=4.23,<5

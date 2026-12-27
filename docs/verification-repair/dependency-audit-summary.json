@@ -1,0 +1,89 @@
+{
+  "python-core": {
+    "audited_dependencies": 26,
+    "vulnerable_packages": []
+  },
+  "ai-bridge": {
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "findings": []
+  },
+  "extension-toolchain": {
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 4,
+      "high": 8,
+      "critical": 0,
+      "total": 12
+    },
+    "findings": [
+      {
+        "package": "@vscode/vsce",
+        "severity": "moderate",
+        "fix_available": true
+      },
+      {
+        "package": "cheerio",
+        "severity": "high",
+        "fix_available": true
+      },
+      {
+        "package": "cheerio-select",
+        "severity": "high",
+        "fix_available": true
+      },
+      {
+        "package": "css-select",
+        "severity": "high",
+        "fix_available": true
+      },
+      {
+        "package": "css-what",
+        "severity": "moderate",
+        "fix_available": true
+      },
+      {
+        "package": "domutils",
+        "severity": "high",
+        "fix_available": true
+      },
+      {
+        "package": "glob",
+        "severity": "moderate",
+        "fix_available": true
+      },
+      {
+        "package": "htmlparser2",
+        "severity": "high",
+        "fix_available": true
+      },
+      {
+        "package": "minimatch",
+        "severity": "moderate",
+        "fix_available": true
+      },
+      {
+        "package": "parse5",
+        "severity": "high",
+        "fix_available": true
+      },
+      {
+        "package": "parse5-htmlparser2-tree-adapter",
+        "severity": "high",
+        "fix_available": true
+      },
+      {
+        "package": "parse5-parser-stream",
+        "severity": "high",
+        "fix_available": true
+      }
+    ]
+  }
+}

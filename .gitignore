@@ -49,3 +49,6 @@ coverage/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Locally packaged editor extensions
+*.vsix
