@@ -1,6 +1,6 @@
 # DeepCore repair and verification
 
-**All reproduced Python and readiness test failures are repaired. Production remains NOT CERTIFIED.** Hosted CI billing, extension-tooling advisories, and environment-specific operational evidence remain open.
+**All reproduced Python and readiness test failures are repaired. Production remains NOT CERTIFIED.** Four hosted repair-commit workflows passed; extension-tooling advisories, unconfirmed release gates, and environment-specific operational evidence remain open.
 
 This follow-up resumes draft PR #54 from commit `b1c72c25b8c74edf74734f1f919e9e1b73fb92e7` on `feat/deepcore-execution-verification`. The earlier November report is a historical baseline. Work used the attached `/workspace` Cloud checkout; the requested environment UUID was not an available execution target. No merge, deployment, production transaction, external signing, or external-model request was performed.
 
@@ -48,6 +48,7 @@ Overlapping test counts must not be added together.
 | Python root + ledger requirement audit after upgrades | **No known vulnerabilities found** |
 | AI bridge npm audit | **0 advisories** |
 | Extension packaging-tool npm audit | **12 advisories remain: 8 high, 4 moderate** |
+| Hosted repair-commit runs | **DeepCore CI, ledger, runtime, and VSIX packaging passed** at `723ae70` |
 | `git diff --check` | Exit 0 |
 
 The Python audit initially reported 15 advisory entries across cryptography and pytest (some duplicated advisory IDs). Upgrades removed those findings in a fresh requirements audit. This audit scope is the root and ledger requirement files, not the full optional Gradio/MCP dependency graph, operating system, or production services.
@@ -77,7 +78,7 @@ For the extension, run `npm ci`, `npm run package`, and `npm audit` in `AI/deepc
 
 ## Remaining blocks
 
-- **Hosted CI:** inspected current failed run `48954548311`, job `150569341962`, has zero executed steps and the annotation: “The job was not started because your account is locked due to a billing issue.” An account owner must remediate billing. Local passes cannot be labeled hosted-CI passes. GitHub Dependabot alert details returned HTTP 403; no account or permission changes were attempted.
+- **Hosted release gates and PR association:** the previously inspected run `48954548311`, job `150569341962`, had zero executed steps and a billing-lock annotation. After the repair push, hosted runs **52137819350 (CI), 52137819375 (ledger), 52137819371 (runtime), and 52137819477 (VSIX packaging)** completed successfully for `723ae70`; actual job/step summaries are retained in `github-repair-runs.json`. Billing therefore did not prevent these four repair-commit runs. Hosted security/CodeQL, production-gate, and readiness-preflight results for this commit are not yet confirmed. Both Git and the branch-ref API confirm the pushed repair SHA, while the PR API still reports its prior head `b1c72c2`; PR-head association remains unconfirmed. GitHub Dependabot alert details returned HTTP 403; no account or permission changes were attempted.
 - **Extension toolchain:** the 12 npm audit findings above remain open after the supported remediation attempt. The current dependency graph and findings are recorded for review.
 - **Deployment:** the Pages workflow has no reviewed public-site artifact and now requires a separate manual action. No deployment was attempted. Live infrastructure, production HSM/KMS custody, external recovery drills, independent security review, and production observability evidence remain absent.
 - **Missing implementations:** an execution-DAG verifier and QSI stability calculations still have no executable implementation in this checkout. Neither was fabricated or reported as tested. Bitcoin/Lightning/Liquid, distributed network operation, BLS, and formal model/proof tooling remain outside the executed reference suites.
