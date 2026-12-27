@@ -1,5 +1,7 @@
 # DeepCore repair and verification
 
+Follow-up: [the toolchain report](DEEPCORE-TOOLCHAIN-REPORT.md) resolves the 12 extension advisories and records the expanded optional-dependency audit and merged baseline's hosted gates. Results below are retained as the historical repair record.
+
 **All reproduced Python and readiness test failures are repaired. Production remains NOT CERTIFIED.** Four hosted repair-commit workflows passed; extension-tooling advisories, unconfirmed release gates, and environment-specific operational evidence remain open.
 
 This follow-up resumes draft PR #54 from commit `b1c72c25b8c74edf74734f1f919e9e1b73fb92e7` on `feat/deepcore-execution-verification`. The earlier November report is a historical baseline. Work used the attached `/workspace` Cloud checkout; the requested environment UUID was not an available execution target. No merge, deployment, production transaction, external signing, or external-model request was performed.

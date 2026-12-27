@@ -1,0 +1,29 @@
+{
+  "extension": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "bridge": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "installed_python": {
+    "audited_dependencies": 73,
+    "findings": [
+      {
+        "package": "pillow",
+        "version": "13.0.0",
+        "advisory": "CVE-2026-137940",
+        "fix_versions": []
+      }
+    ]
+  }
+}

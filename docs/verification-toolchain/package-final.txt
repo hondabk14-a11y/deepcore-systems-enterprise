@@ -1,0 +1,17 @@
+
+> deepcore-ai-bridge@0.1.0 package
+> npx @vscode/vsce package --no-dependencies
+
+ WARNING  A 'repository' field is missing from the 'package.json' manifest file.
+Use --allow-missing-repository to bypass.
+ WARNING  LICENSE, LICENSE.md, or LICENSE.txt not found
+ INFO  Files included in the VSIX:
+deepcore-ai-bridge-0.1.0.vsix
+├─ [Content_Types].xml
+├─ extension.vsixmanifest
+└─ extension/
+   ├─ extension.js [1.33 KB]
+   ├─ package.json [0.95 KB]
+   └─ readme.md
+
+ DONE  Packaged: /workspace/deepcore-systems-enterprise/AI/deepcore-ai-bridge/vscode-extension/deepcore-ai-bridge-0.1.0.vsix (5 files, 3.18 KB)

@@ -46,7 +46,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -m pip install --disable-pip-version-check -r requirements-test.txt 2>&1 | tee "$JOB_LOG_DIR/dependencies.log"
+          python -m pip install --upgrade "pip>=26.2" --disable-pip-version-check -r requirements-test.txt 2>&1 | tee "$JOB_LOG_DIR/dependencies.log"
 
       - name: Run event-sourced ledger tests
         working-directory: CORE/event-sourced-ledger
