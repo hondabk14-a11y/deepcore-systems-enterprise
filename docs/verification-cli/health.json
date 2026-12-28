@@ -1,0 +1,8 @@
+{
+  "runtime": "DeepCore advisory CMC agent",
+  "cmc_endpoint": "https://mcp.coinmarketcap.com/skill-hub/stream",
+  "cmc_key_configured": false,
+  "openai_key_configured": false,
+  "openai_model_configured": false,
+  "mode": "preview only: no custody, signing, trading, or ledger writes"
+}

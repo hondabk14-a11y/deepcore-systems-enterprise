@@ -1,5 +1,7 @@
 # DeepCore toolchain follow-up
 
+See [the CLI isolation follow-up](DEEPCORE-CLI-ISOLATION-REPORT.md) for a clean CLI install/audit path that excludes the optional UI and its unresolved Pillow dependency.
+
 **The 12 extension-toolchain advisories are resolved: fresh npm audits report zero findings.** One newly audited optional UI dependency advisory remains without an advertised patched release. Production remains NOT CERTIFIED.
 
 PR #54 was merged outside this execution. This work starts from merged main commit `bb02508b6970b954307ea36f6ed348dc6e32c1d2` on a new branch, `feat/deepcore-toolchain-remediation`. The merged baseline contains the separate fix that leaves CodeQL analysis under GitHub default setup instead of uploading a conflicting advanced-setup result.

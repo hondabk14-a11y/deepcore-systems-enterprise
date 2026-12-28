@@ -1,5 +1,2 @@
-mcp>=2.0,<3.0
-httpx2>=2.10,<3.0
-jsonschema>=4.23,<5.0
-openai>=2.0,<3.0
+-r requirements-cli.txt
 gradio>=5.0,<7.0

@@ -1,0 +1,11 @@
+test_exact_discover_then_execute (test_agent.PreviewTests.test_exact_discover_then_execute) ... ok
+test_missing_dynamic_schema_rejected (test_agent.PreviewTests.test_missing_dynamic_schema_rejected) ... ok
+test_missing_required_parameter_blocks_execution (test_agent.PreviewTests.test_missing_required_parameter_blocks_execution) ... ok
+test_non_preview_is_rejected_before_network (test_agent.PreviewTests.test_non_preview_is_rejected_before_network) ... ok
+test_server_error_not_retried (test_agent.PreviewTests.test_server_error_not_retried) ... ok
+test_wrong_skill_is_rejected (test_agent.PreviewTests.test_wrong_skill_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.044s
+
+OK

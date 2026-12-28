@@ -52,3 +52,45 @@ jobs:
 
       - name: Run local inference health contract tests
         run: node --test AI/deepcore-ai-bridge/test-local-inference-health-check.mjs
+
+  advisory-cli:
+    name: Isolated advisory CLI dependencies and offline tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: AI/deepcore-hf-agent/requirements-cli.txt
+
+      - name: Install CLI dependencies in a clean environment
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --upgrade "pip>=26.2"
+          .venv/bin/python -m pip install -r AI/deepcore-hf-agent/requirements-cli.txt
+          .venv/bin/python -m pip check
+
+      - name: Verify UI dependencies are absent
+        run: |
+          .venv/bin/python - <<'PY'
+          from importlib.metadata import distributions
+          names = {d.metadata["Name"].lower() for d in distributions()}
+          assert not ({"gradio", "pillow"} & names), "UI dependencies entered CLI environment"
+          print("CLI dependency boundary verified: Gradio and Pillow absent")
+          PY
+
+      - name: Run offline advisory tests and health check
+        run: |
+          .venv/bin/python -m unittest discover -s AI/deepcore-hf-agent/tests -v
+          .venv/bin/python AI/deepcore-hf-agent/agent.py --health
+
+      - name: Audit the installed CLI environment
+        run: |
+          python -m venv .venv-audit
+          .venv-audit/bin/python -m pip install --upgrade "pip>=26.2" pip-audit
+          .venv-audit/bin/pip-audit --path .venv/lib/python3.12/site-packages

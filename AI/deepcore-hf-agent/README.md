@@ -33,7 +33,7 @@ No CMC or OpenAI credentials belong in repository files or chat transcripts.
 1. Use https://huggingface.co/new-space while signed into BKillings and create
    a **private** Gradio Space. Keep the existing DeepCore GitHub repo private.
 2. Upload only files from this folder to the **root of the Space** (README.md,
-   app.py, agent.py, requirements.txt). Do not upload the wider repository.
+   app.py, agent.py, requirements.txt, requirements-cli.txt). Do not upload the wider repository.
 3. In Space **Settings -> Variables and secrets -> Secrets** add:
    - DEEPCORE_OPERATOR_PASSWORD: new strong unique password, required to start.
    - CMC_MCP_API_KEY: **rotated** CoinMarketCap key. Never reuse the key exposed
@@ -52,10 +52,14 @@ when billing and encrypted job-secret provisioning are in place.
 
 ## Offline validation
 
-Install requirements and run Python's unittest tests/test_agent.py. The tests
+For CLI previews and offline tests, install `requirements-cli.txt` in a clean
+virtual environment. It excludes the optional Gradio UI and its Pillow dependency.
+The default `requirements.txt` still installs the full Space UI, whose Pillow
+advisory remains open. The tests
 simulate MCP behavior and do NOT verify live CMC access or production readiness.
 
 - python -m pip install --upgrade "pip>=26.2"
+- python -m pip install -r requirements-cli.txt
 - python -m unittest discover -s tests -v
 - python agent.py --health (shows secret presence but never values)
 - python agent.py (live CMC preview, only after secrets)
