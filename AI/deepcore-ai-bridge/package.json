@@ -9,7 +9,7 @@
     "local:test": "node --test test-local-inference-health-check.mjs"
   },
   "dependencies": {
-    "dotenv": "^16.4.7",
+    "dotenv": "^18.0.10",
     "openai": "^5.0.0"
   }
 }
