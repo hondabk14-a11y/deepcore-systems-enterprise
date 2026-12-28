@@ -4,9 +4,15 @@
   "description": "Read-only OpenAI engineering review commands for DeepCore Systems Enterprise.",
   "version": "0.1.0",
   "publisher": "deepcore-systems-enterprise",
-  "engines": { "vscode": ">=1.90.0" },
-  "categories": ["Other"],
-  "activationEvents": ["onCommand:deepcore.reviewFile"],
+  "engines": {
+    "vscode": ">=1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:deepcore.reviewFile"
+  ],
   "main": "./extension.js",
   "contributes": {
     "commands": [
@@ -25,9 +31,14 @@
     }
   },
   "scripts": {
-    "package": "npx @vscode/vsce package --no-dependencies"
+    "package": "vsce package --no-dependencies"
   },
   "devDependencies": {
-    "@vscode/vsce": "^3.0.0"
+    "@vscode/vsce": "4.1.1"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "11.0.28"
+    }
   }
 }

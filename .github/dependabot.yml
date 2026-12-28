@@ -5,3 +5,14 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+
+  - package-ecosystem: npm
+    directory: "/AI/deepcore-ai-bridge"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: npm
+    directory: "/AI/deepcore-ai-bridge/vscode-extension"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
