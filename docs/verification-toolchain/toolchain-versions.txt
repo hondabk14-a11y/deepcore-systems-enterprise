@@ -2,4 +2,3 @@ deepcore-ai-bridge@0.1.0 /workspace/deepcore-systems-enterprise/AI/deepcore-ai-b
 └─┬ @vscode/vsce@4.1.1
   ├── minimatch@11.0.28
   └── parse5@8.1.1
-

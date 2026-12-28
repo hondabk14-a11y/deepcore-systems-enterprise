@@ -1,0 +1,678 @@
+{
+  "commit": "05d2feda7220a2335fe3cbf36180101d6d4b3e12",
+  "runs": [
+    {
+      "run_id": 52143165528,
+      "jobs": [
+        {
+          "name": "github-advanced-security",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Initialize",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate runner OS",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Validate firewall settings (Linux)",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Validate firewall settings (Windows)",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Pre-cache Playwright MCP server in the background (Linux)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Pre-cache Playwright MCP server in the background (Windows)",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Prepare Copilot (Linux)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prepare Copilot (Windows)",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Download Autofind (Linux)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Download Autofind (Windows)",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Generate agent firewall CA (Linux)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Start MCP Servers (Linux)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Start MCP Servers (Windows)",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Setup Agent (Linux)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Agent (Windows)",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Download git-proxy (Linux)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Download git-proxy (Windows)",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Processing Request (Linux)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Processing Request (Windows)",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Clean Up (Linux)",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Clean Up (Windows)",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "[Optional] Archive Details",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 52143160882,
+      "jobs": [
+        {
+          "name": "Security Gate",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install test dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Syntax compile check",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run ledger tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Repository key and credential boundary preflight",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 52143160871,
+      "jobs": [
+        {
+          "name": "Readiness preflight controls",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Python 3.12",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile readiness gate scripts",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Infrastructure preflight",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Key custody boundary preflight",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Synthetic backup and restore test",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Synthetic rollback test",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Observability contract preflight",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Gate summary",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run SSIL readiness adversarial suite",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run readiness SSIL audit-record tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build machine-readable evidence manifest",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify evidence manifest",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify readiness SSIL audit chain",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Write machine-readable SSIL audit record",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload readiness evidence artifact",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Production certification boundary",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Set up Python 3.12",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 52143160878,
+      "jobs": [
+        {
+          "name": "ledger-tests",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install test dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run ledger tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 52143161000,
+      "jobs": [
+        {
+          "name": "test",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install runtime and test dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Execute reference runtime",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run runtime and cryptography tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 52143160916,
+      "jobs": [
+        {
+          "name": "Production Gate",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Initialize job logs",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install ledger test dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run event-sourced ledger tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify ledger source compiles",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Repository key and credential boundary preflight",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify repository hygiene",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build machine-readable gate evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate gate evidence",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload gate evidence artifact",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Production gate decision",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Record job outcome and log hashes",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload job logs",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 52143160960,
+      "jobs": [
+        {
+          "name": "Runtime, cryptography, consensus, transport, persistence, fault recovery, SSIL, UST, and market-d...",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Python 3.11",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Execute reference runtime",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run complete Python reference verification suite",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run readiness evidence regression tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Repository key and credential boundary preflight",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Node.js",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run local inference health contract tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Set up Node.js",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Set up Python 3.11",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 52143106776,
+      "jobs": [
+        {
+          "name": "Package VSIX",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Node.js",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install extension tooling",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate extension entrypoint",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate packaging exclusions and matcher compatibility",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Audit extension tooling",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Package VSIX",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate VSIX contents",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload VSIX artifact",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Set up Node.js",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
