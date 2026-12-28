@@ -22,6 +22,8 @@ CLI previews and offline tests use the smaller file in a new virtual environment
 | Complete UI requirements resolution (`pip install --dry-run`) | Exit 0; include file resolves |
 | Root regression suite | **310 passed; 15 subtests passed** |
 | New CI job YAML parsing | Passed |
+| Hosted DeepCore CI at `c1cc43d` | Main verification and isolated advisory CLI jobs both passed (`52204396197`) |
+| Hosted runtime verification at `c1cc43d` | Passed (`52204396155`) |
 | Repository custody preflight and whitespace check | Passed |
 
 [Verification evidence](verification-cli/) includes the actual installed package versions, negative dependency-boundary checks, test summaries, health output, and audit result. No external CMC or OpenAI call was performed. UI resolution is not UI execution or deployment.
@@ -45,4 +47,4 @@ The recorded audit used a separate pip-audit installation with `--path` pointing
 
 The full Gradio UI still has the Pillow 13.0.0 advisory **CVE-2026-137940**, with no patched version advertised. It has not been suppressed, made an expected failure, or claimed fixed. The CLI no longer needs that dependency; the UI still needs upstream remediation or a separately reviewed replacement.
 
-Live endpoint integration, production custody/infrastructure/recovery evidence, and production certification remain unverified. Nothing was merged or deployed. Draft PR #63 remains the review location for this follow-up; hosted results for the new CLI job will be inspected after pushing it.
+Live endpoint integration, production custody/infrastructure/recovery evidence, and production certification remain unverified. Nothing was merged or deployed. Draft PR #63 remains the review location. Actual hosted job and step summaries are retained in [hosted-runs.json](verification-cli/hosted-runs.json). The installed CLI audit covered 37 distributions with no skipped package records. These results do not claim that the complete UI dependency graph is clear.

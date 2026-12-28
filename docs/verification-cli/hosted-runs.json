@@ -1,0 +1,198 @@
+{
+  "commit": "c1cc43d1300211e81ea11a393b150c60501e1f7e",
+  "runs": [
+    {
+      "run_id": 52204396197,
+      "jobs": [
+        {
+          "name": "Runtime, cryptography, consensus, transport, persistence, fault recovery, SSIL, UST, and market-d...",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Python 3.11",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Execute reference runtime",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run complete Python reference verification suite",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run readiness evidence regression tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Repository key and credential boundary preflight",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Node.js",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run local inference health contract tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Set up Node.js",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Set up Python 3.11",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "Isolated advisory CLI dependencies and offline tests",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Python 3.12",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install CLI dependencies in a clean environment",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify UI dependencies are absent",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run offline advisory tests and health check",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Audit the installed CLI environment",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Set up Python 3.12",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run_id": 52204396155,
+      "jobs": [
+        {
+          "name": "test",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install runtime and test dependencies",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Execute reference runtime",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run runtime and cryptography tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Set up Python",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
