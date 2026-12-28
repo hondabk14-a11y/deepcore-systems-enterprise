@@ -53,3 +53,4 @@ Thumbs.db
 
 # Locally packaged editor extensions
 *.vsix
+*.whl

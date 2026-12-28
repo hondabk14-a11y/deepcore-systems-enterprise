@@ -1,0 +1,17 @@
+{
+  "base_version": "13.0.0",
+  "distribution_version": "13.0.0+deepcore.1",
+  "runtime_base_version": "13.0.0",
+  "base_sdist_sha256": "cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510",
+  "base_wheel_sha256": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca",
+  "upstream_fix_commit": "f1d7ae17507a9131ee5f7599dd045a6ef4d40e08",
+  "patches_sha256": {
+    "src/_imagingmath.c": "2e588440fe12636b5d6b1f4d9cf8e5755c2a0bd3835d132b798f51b5b09282f1",
+    "Tests/test_imagemath_lambda_eval.py": "5ecebf6989587d3d7014444b60f39cea78c7d0b5c8e645805bafba73d69bd47c"
+  },
+  "github_verified_signature": true,
+  "official_pillow_release": false,
+  "platform_scope": "tested CPython 3.12 Linux x86_64 only",
+  "candidate_wheel_sha256": "2989a66af8ab13f05ec6f8c27ad277af43ca1657e058ef9dac94a2c65bbb70cb",
+  "validation": "upstream ImageMath tests and pip check passed; not production certification"
+}

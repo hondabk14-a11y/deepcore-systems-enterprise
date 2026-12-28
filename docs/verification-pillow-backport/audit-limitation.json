@@ -1,0 +1,10 @@
+{
+  "skipped": [
+    {
+      "package": "pillow",
+      "reason": "Dependency not found on PyPI and could not be audited: pillow (13.0.0+deepcore.1)"
+    }
+  ],
+  "advisories": [],
+  "full_audit_clear": false
+}

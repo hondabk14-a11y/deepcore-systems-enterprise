@@ -1,5 +1,7 @@
 # Advisory CLI dependency isolation
 
+The subsequent [Pillow backport review](DEEPCORE-PILLOW-BACKPORT-REPORT.md) validates a local candidate while leaving the default UI dependency configuration unchanged.
+
 The optional UI's Pillow advisory still has no published patched version. Pillow 13.0.0 remains the newest registry release checked during this follow-up. This change provides a clean CLI installation path without removing or disguising the full UI's finding.
 
 ## Change

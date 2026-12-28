@@ -1,0 +1,8 @@
+{
+  "pillow_distribution_version": "13.0.0+deepcore.1",
+  "gradio_version": "6.34.0",
+  "ui_construction": "PASS",
+  "server_started": false,
+  "external_preview_called": false,
+  "analytics_disabled": true
+}
